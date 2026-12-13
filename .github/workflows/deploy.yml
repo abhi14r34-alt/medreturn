@@ -3,7 +3,8 @@ name: Deploy MedReturn
 
 on:
   push:
-    branches: [master]
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
@@ -13,11 +14,11 @@ permissions:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
+      url: "https://abhi14r34-alt.github.io/medreturn/"
 
     steps:
       - name: Checkout
@@ -44,6 +45,6 @@ jobs:
         with:
           path: ./medreturn/frontend/dist
 
-       - name: Deploy
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
