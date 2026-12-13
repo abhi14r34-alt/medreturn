@@ -13,6 +13,10 @@ permissions:
 
 jobs:
   deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
 
     steps:
@@ -40,5 +44,6 @@ jobs:
         with:
           path: ./medreturn/frontend/dist
 
-      - name: Deploy
+       - name: Deploy
+        id: deployment
         uses: actions/deploy-pages@v4
